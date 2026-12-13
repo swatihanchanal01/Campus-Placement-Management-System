@@ -8,6 +8,7 @@ import zipfile
 
 from werkzeug.utils import secure_filename
 from flask import send_file
+from backend.database import create_database
 
 from flask import (
     Flask, request, jsonify, session,
@@ -1129,15 +1130,10 @@ def logout_student():
 # 22. INITIALIZE DATABASE
 # ==========================================
 
+create_database()
 initialize_profile_database()
 
-
-# ==========================================
-# 23. LOCAL DEVELOPMENT
-# ==========================================
-
 if __name__ == "__main__":
-
     app.run(
         host="127.0.0.1",
         port=5000,
