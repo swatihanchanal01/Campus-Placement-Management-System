@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Cell Login</title>
+
+    <link rel="stylesheet"
+          href="/frontend/placement-login.css">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-left">
+
+        <div class="brand">
+
+            <div class="brand-icon">P</div>
+
+            <span>Campus Placement Portal</span>
+
+        </div>
+
+        <div class="welcome">
+
+            <h1>Placement Cell Portal</h1>
+
+            <p>
+                Manage campus recruitment, companies,
+                placement drives and student applications
+                from one place.
+            </p>
+
+            <div class="features">
+
+                <div>✓ Student Management</div>
+
+                <div>✓ Company Management</div>
+
+                <div>✓ Placement Drive Management</div>
+
+                <div>✓ Placement Analytics</div>
+
+            </div>
+
+        </div>
+
+        <div class="left-footer">
+            Campus Placement Management System
+        </div>
+
+    </div>
+
+
+    <div class="login-right">
+
+        <div class="login-box">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">P</div>
+            </div>
+
+            <h2>Welcome Back!</h2>
+
+            <p class="subtitle">
+                Sign in to your Placement Cell account
+            </p>
+
+
+            <form id="loginForm">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+
+                <label for="password">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input
+                            type="checkbox"
+                            id="remember"
+                        >
+
+                        Remember me
+
+                    </label>
+
+                </div>
+
+
+                <div id="errorMessage"></div>
+
+
+                <button
+                    type="submit"
+                    id="loginButton"
+                    class="login-button"
+                >
+                    Sign In
+                </button>
+
+            </form>
+
+
+            <div class="security-note">
+                Authorized Placement Cell personnel only.
+            </div>
+
+            <a href="/" class="back-link">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/frontend/placement-login.js"></script>
+
+</body>
+</html>

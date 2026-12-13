@@ -1,0 +1,289 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f3ff;
+    min-height: 100vh;
+}
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* LEFT SIDE */
+
+.login-left {
+    width: 50%;
+    background: linear-gradient(
+        140deg,
+        #4c1d95,
+        #7c3aed,
+        #9333ea
+    );
+
+    color: white;
+    padding: 45px 55px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: white;
+    color: #6d28d9;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.welcome {
+    max-width: 480px;
+}
+
+.welcome h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.welcome p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #ede9fe;
+}
+
+.features {
+    margin-top: 35px;
+}
+
+.features div {
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+.left-footer {
+    font-size: 13px;
+    color: #ddd6fe;
+}
+
+
+/* RIGHT SIDE */
+
+.login-right {
+    width: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-box h2 {
+    font-size: 30px;
+    color: #2e1065;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+.login-box form label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 9px;
+    margin-top: 20px;
+}
+
+.login-box input[type="email"],
+.login-box input[type="password"],
+.login-box input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd6fe;
+    border-radius: 9px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-box input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px #ede9fe;
+}
+
+
+/* PASSWORD */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px !important;
+}
+
+.password-wrapper button {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+    color: #7c3aed;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+/* REMEMBER */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.remember {
+    display: flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 !important;
+    font-weight: normal !important;
+}
+
+.remember input {
+    accent-color: #7c3aed;
+}
+
+
+/* BUTTON */
+
+.login-button {
+    width: 100%;
+    margin-top: 28px;
+
+    padding: 15px;
+
+    background: #6d28d9;
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #4c1d95;
+}
+
+.login-button:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+
+/* ERROR */
+
+#errorMessage {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 15px;
+    min-height: 18px;
+}
+
+
+/* FOOTER */
+
+.security-note {
+    margin-top: 30px;
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+
+    text-decoration: none;
+    color: #6d28d9;
+    font-size: 14px;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .login-left {
+        display: none;
+    }
+
+    .login-right {
+        width: 100%;
+    }
+
+    .mobile-brand {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 25px;
+    }
+
+    .login-box {
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 450px) {
+
+    .login-right {
+        padding: 22px;
+    }
+
+    .login-box h2 {
+        font-size: 25px;
+    }
+
+}

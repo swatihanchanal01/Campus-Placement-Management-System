@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Campus Placement Portal</title>
+    <link rel="stylesheet" href="/frontend/profile.css">
+</head>
+<body>
+
+<div class="profile-container">
+
+    <header class="topbar">
+        <div>
+            <h2>My Profile</h2>
+            <p>Manage your placement profile and career information</p>
+        </div>
+        <a href="/student/dashboard" class="back-btn">← Dashboard</a>
+    </header>
+
+    <section class="profile-banner">
+        <div class="avatar" id="avatar">S</div>
+        <div>
+            <h2 id="studentName">Loading student...</h2>
+            <p id="studentUSN">Loading USN...</p>
+            <span class="profile-status">Student Profile</span>
+        </div>
+    </section>
+
+    <form id="profileForm">
+
+        <section class="profile-card">
+            <h3>Personal & Academic Information</h3>
+            <p class="section-description">
+                These details are automatically fetched from your registration.
+            </p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Full Name</label>
+                    <input id="name" readonly>
+                </div>
+
+                <div class="field">
+                    <label>University Seat Number</label>
+                    <input id="usn" readonly>
+                </div>
+
+                <div class="field">
+                    <label>Registered Email</label>
+                    <input id="email" readonly>
+                </div>
+
+                <div class="field">
+                    <label>Phone Number</label>
+                    <input id="phone" readonly>
+                </div>
+
+                <div class="field">
+                    <label>Department</label>
+                    <input id="department" readonly>
+                </div>
+
+                <div class="field">
+                    <label>Current Semester</label>
+                    <input id="semester" readonly>
+                </div>
+
+                <div class="field">
+                    <label>CGPA</label>
+                    <input id="cgpa" readonly>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-card">
+            <h3>About Me</h3>
+            <p class="section-description">
+                Introduce yourself and describe your career interests.
+            </p>
+            <textarea id="about" rows="4"
+                placeholder="Write a short professional introduction..."></textarea>
+        </section>
+
+        <section class="profile-card">
+            <h3>Technical Skills</h3>
+            <p class="section-description">
+                Add your programming languages and technical skills.
+            </p>
+            <div class="add-row">
+                <input id="technicalSkillInput" placeholder="Example: Python, Java, SQL">
+                <button type="button" onclick="addItem('technical')">Add Skill</button>
+            </div>
+            <div id="technicalSkills" class="tag-container"></div>
+        </section>
+
+        <section class="profile-card">
+            <h3>Soft Skills</h3>
+            <div class="add-row">
+                <input id="softSkillInput" placeholder="Example: Communication, Teamwork">
+                <button type="button" onclick="addItem('soft')">Add Skill</button>
+            </div>
+            <div id="softSkills" class="tag-container"></div>
+        </section>
+
+        <section class="profile-card">
+            <h3>Projects</h3>
+            <p class="section-description">
+                Add your academic and personal projects.
+            </p>
+            <div class="add-row">
+                <input id="projectInput" placeholder="Enter project name">
+                <button type="button" onclick="addItem('projects')">Add Project</button>
+            </div>
+            <div id="projects" class="tag-container"></div>
+        </section>
+
+        <section class="profile-card">
+            <h3>Certifications</h3>
+            <p class="section-description">
+                Add certificates and completed courses.
+            </p>
+            <div class="add-row">
+                <input id="certificationInput" placeholder="Enter certification name">
+                <button type="button" onclick="addItem('certifications')">Add Certificate</button>
+            </div>
+            <div id="certifications" class="tag-container"></div>
+        </section>
+
+        <section class="profile-card">
+            <h3>Internship Experience</h3>
+            <p class="section-description">
+                Add internship experience if you have any.
+            </p>
+            <div class="field">
+                <textarea id="internship" rows="3"
+                    placeholder="Describe your internship experience (optional)..."></textarea>
+            </div>
+        </section>
+        <!-- Resume Upload -->
+<section class="profile-card">
+    <h3>Resume Upload</h3>
+    <p class="section-description">
+        Upload your latest resume so the placement cell can access it.
+        Accepted formats: PDF and DOCX. Maximum size: 5 MB.
+    </p>
+
+    <div class="resume-upload">
+        <input
+            type="file"
+            id="resumeFile"
+            accept=".pdf,.docx"
+        >
+
+        <button type="button" id="uploadResumeButton">
+            Upload Resume
+        </button>
+
+        <p id="resumeMessage"></p>
+        <div id="resumeDetails"></div>
+    </div>
+</section>
+
+        <section class="profile-card">
+            <h3>Career Interests</h3>
+            <div class="field">
+                <label>Preferred Job Role</label>
+                <input id="careerInterest"
+                    placeholder="Example: Software Developer, Data Analyst">
+            </div>
+        </section>
+
+        <div class="save-area">
+            <p id="profileMessage"></p>
+            <button type="submit" id="saveButton">Save Profile</button>
+        </div>
+
+    </form>
+
+</div>
+
+<script src="/frontend/profile.js"></script>
+</body>
+</html>

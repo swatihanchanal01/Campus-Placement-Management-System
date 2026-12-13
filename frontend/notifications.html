@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications | Campus Placement Portal</title>
+
+    <link rel="stylesheet" href="/frontend/notifications.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div>
+        <h2>Notifications</h2>
+        <p>Stay updated with your placement activities.</p>
+    </div>
+
+    <a href="/student/dashboard" class="back-button">
+        Back to Dashboard
+    </a>
+
+</header>
+
+<main class="container">
+
+    <section class="welcome-card">
+
+        <h1>Your Notifications</h1>
+
+        <p>
+            Important updates about placement drives,
+            applications and deadlines.
+        </p>
+
+    </section>
+
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <span>Total Notifications</span>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Unread Notifications</span>
+            <h2 id="unreadCount">0</h2>
+        </div>
+
+    </section>
+
+    <section class="notification-section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>All Updates</h2>
+                <p>Manage your placement notifications.</p>
+            </div>
+
+            <button id="refreshButton" class="secondary-button">
+                Refresh
+            </button>
+
+        </div>
+
+        <div class="toolbar">
+
+            <div class="filters">
+
+                <button class="filter-button active" data-filter="all">
+                    All
+                </button>
+
+                <button class="filter-button" data-filter="unread">
+                    Unread
+                </button>
+
+                <button class="filter-button" data-filter="read">
+                    Read
+                </button>
+
+            </div>
+
+            <div class="actions">
+
+                <button id="markAllButton" class="secondary-button">
+                    Mark All as Read
+                </button>
+
+                <button id="clearReadButton" class="danger-button">
+                    Clear Read
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="notificationsContainer">
+
+            <div class="empty-state">
+                Loading notifications...
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/frontend/notifications.js"></script>
+
+</body>
+</html>

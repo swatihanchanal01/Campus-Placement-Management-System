@@ -1,0 +1,223 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f6fc;
+    color: #24334d;
+}
+
+.profile-container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.topbar h2 {
+    color: #163b70;
+    margin-bottom: 6px;
+}
+
+.topbar p, .section-description {
+    color: #748198;
+    font-size: 14px;
+}
+
+.back-btn {
+    text-decoration: none;
+    background: #163b70;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 8px;
+}
+
+.profile-banner {
+    background: linear-gradient(120deg, #12396f, #2875bd);
+    color: white;
+    padding: 28px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: white;
+    color: #164477;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.profile-banner p {
+    margin: 7px 0;
+}
+
+.profile-status {
+    font-size: 12px;
+    background: #ffffff30;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.profile-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 14px #152b4810;
+}
+
+.profile-card h3 {
+    color: #163b70;
+    margin-bottom: 10px;
+}
+
+.section-description {
+    margin-bottom: 18px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9e1ed;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #263b59;
+    background: white;
+}
+
+input:focus, textarea:focus {
+    border-color: #2875bd;
+}
+
+input[readonly] {
+    background: #f2f5f9;
+    color: #65748a;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.add-row {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+button {
+    border: none;
+    background: #1761a8;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover, .back-btn:hover {
+    background: #0f315c;
+}
+
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    background: #e9f2ff;
+    color: #164477;
+    padding: 9px 12px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.remove-tag {
+    cursor: pointer;
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.save-area {
+    text-align: right;
+    margin: 25px 0 50px;
+}
+
+#saveButton {
+    background: #13834b;
+    padding: 14px 30px;
+    font-size: 15px;
+}
+
+#profileMessage {
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+@media (max-width: 650px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-banner {
+        padding: 20px;
+    }
+
+    .add-row {
+        flex-direction: column;
+    }
+
+    .profile-container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+}

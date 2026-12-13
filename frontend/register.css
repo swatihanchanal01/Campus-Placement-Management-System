@@ -1,0 +1,76 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+    padding: 30px 15px;
+    color: #263238;
+}
+
+.registration-container {
+    max-width: 550px;
+    margin: 20px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #173b70;
+    margin-bottom: 10px;
+}
+
+.registration-container > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #245da8;
+}
+
+form button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 25px;
+    background: #173b70;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #245da8;
+}
+
+#formMessage {
+    margin-top: 15px;
+    text-align: center;
+}

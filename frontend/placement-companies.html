@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Management | Placement Cell</title>
+
+    <link rel="stylesheet" href="/frontend/placement-companies.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+
+            <div>
+                <h2>Placement Cell</h2>
+                <span>Management Portal</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="/placement/dashboard" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="/placement/students" class="nav-link">
+                👨‍🎓 Student Management
+            </a>
+
+            <a href="/placement/companies" class="nav-link active">
+                🏢 Company Management
+            </a>
+
+            <a href="/placement/drives" class="nav-link">
+                📢 Placement Drives
+            </a>
+
+            <a href="/placement/applications" class="nav-link">
+                📄 Applications
+            </a>
+
+            <a href="/placement/mock-tests" class="nav-link">
+                📝 Mock Tests
+            </a>
+
+            <a href="/placement/Interview & Recruitment Rounds" class="nav-link">
+                📚 Interview & Recruitment Rounds
+            </a>
+
+            <a href="/placement/reports" class="nav-link">
+                📊 Reports & Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-card">
+                <div class="admin-avatar">PC</div>
+
+                <div>
+                    <strong>Placement Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Company Management</h2>
+                <p>Manage recruiting companies and their information.</p>
+            </div>
+
+            <span class="admin-status">● Admin Active</span>
+
+        </header>
+
+
+        <section class="content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Company Overview</h1>
+
+                    <p>
+                        Manage organizations participating in campus recruitment.
+                    </p>
+                </div>
+
+                <button class="add-btn" onclick="openAddModal()">
+                    + Add Company
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card purple">
+                    <span>Total Companies</span>
+                    <h2 id="totalCompanies">--</h2>
+                    <small>Registered companies</small>
+                </div>
+
+                <div class="stat-card green">
+                    <span>Active Companies</span>
+                    <h2 id="activeCompanies">--</h2>
+                    <small>Currently active</small>
+                </div>
+
+                <div class="stat-card orange">
+                    <span>Inactive Companies</span>
+                    <h2 id="inactiveCompanies">--</h2>
+                    <small>Currently inactive</small>
+                </div>
+
+                <div class="stat-card blue">
+                    <span>Companies with Drives</span>
+                    <h2 id="companiesWithDrives">--</h2>
+                    <small>Companies conducting drives</small>
+                </div>
+
+            </div>
+
+
+            <!-- COMPANY LIST -->
+
+            <div class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Registered Companies</h3>
+                        <p>Search, view and manage company records.</p>
+                    </div>
+
+                    <span id="recordCount">0 Companies</span>
+
+                </div>
+
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search company, industry or location..."
+                    >
+
+                    <select id="statusFilter">
+
+                        <option value="">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+
+                    </select>
+
+                    <button class="reset-btn" onclick="resetFilters()">
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Company</th>
+                                <th>Industry</th>
+                                <th>Location</th>
+                                <th>Contact Person</th>
+                                <th>Email</th>
+                                <th>Placement Drives</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="companyTable">
+
+                            <tr>
+                                <td colspan="8" class="loading">
+                                    Loading companies...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer">
+                Campus Placement Management System
+                <span>Placement Cell Portal</span>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT COMPANY MODAL -->
+
+<div class="modal" id="companyModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Add New Company</h2>
+                <p>Enter company information below.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal()">×</button>
+
+        </div>
+
+
+        <form id="companyForm">
+
+            <input type="hidden" id="companyId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Industry</label>
+                    <input type="text" id="industry" placeholder="IT, Finance, Manufacturing...">
+                </div>
+
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="text" id="website" placeholder="https://example.com">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Person</label>
+                    <input type="text" id="contactPerson">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Email</label>
+                    <input type="email" id="email">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="location">
+                </div>
+
+                <div class="form-group">
+                    <label>Status</label>
+
+                    <select id="companyStatus">
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Description</label>
+
+                    <textarea
+                        id="description"
+                        rows="4"
+                        placeholder="Enter company description..."
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button type="button" class="cancel-btn" onclick="closeModal()">
+                    Cancel
+                </button>
+
+                <button type="submit" class="save-btn" id="saveButton">
+                    Save Company
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- COMPANY DETAILS MODAL -->
+
+<div class="modal" id="detailsModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Company Details</h2>
+                <p>Company information and placement drives.</p>
+            </div>
+
+            <button class="close-btn" onclick="closeDetails()">×</button>
+
+        </div>
+
+        <div id="companyDetails">
+            Loading...
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/frontend/placement-companies.js"></script>
+
+</body>
+</html>

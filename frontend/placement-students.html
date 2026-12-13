@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Management | Placement Cell</title>
+
+    <link rel="stylesheet" href="/frontend/placement-students.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">P</div>
+
+            <div>
+                <h2>Placement Cell</h2>
+                <span>Management Portal</span>
+            </div>
+
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="/placement/dashboard" class="nav-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="/placement/students" class="nav-link active">
+                👨‍🎓 Student Management
+            </a>
+
+            <a href="/placement/companies" class="nav-link">
+                🏢 Company Management
+            </a>
+
+            <a href="/placement/drives" class="nav-link">
+                📢 Placement Drives
+            </a>
+
+            <a href="/placement/applications" class="nav-link">
+                📄 Applications
+            </a>
+
+            <a href="/placement/mock-tests" class="nav-link">
+                📝 Mock Tests
+            </a>
+
+            <a href="/placement/Interview & Recruitment Rounds" class="nav-link">
+                📚 Interview & Recruitment Rounds
+            </a>
+
+            <a href="/placement/reports" class="nav-link">
+                📊 Reports & Analytics
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-card">
+                <div class="admin-avatar">PC</div>
+
+                <div>
+                    <strong>Placement Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h2>Student Management</h2>
+                <p>Manage and monitor registered students.</p>
+            </div>
+
+            <span class="admin-status">● Admin Active</span>
+
+        </header>
+
+
+        <section class="content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Student Overview</h1>
+
+                    <p>
+                        View student records, academic details
+                        and placement eligibility.
+                    </p>
+                </div>
+
+                <button class="refresh-btn" onclick="loadStudents()">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card purple">
+                    <span>Total Students</span>
+                    <h2 id="totalStudents">--</h2>
+                    <small>Registered students</small>
+                </div>
+
+                <div class="stat-card green">
+                    <span>Eligible Students</span>
+                    <h2 id="eligibleStudents">--</h2>
+                    <small>Eligible for at least one current drive</small>
+                </div>
+
+                <div class="stat-card orange">
+                    <span>Not Eligible</span>
+                    <h2 id="notEligibleStudents">--</h2>
+                    <small>No currently eligible drives</small>
+                </div>
+
+                <div class="stat-card blue">
+                    <span>Average CGPA</span>
+                    <h2 id="averageCGPA">--</h2>
+                    <small>Registered students with CGPA</small>
+                </div>
+
+            </div>
+
+
+            <!-- CHARTS -->
+
+            <div class="charts-grid">
+
+                <div class="panel">
+
+                    <h3>Department-wise Students</h3>
+
+                    <p>Student distribution by department</p>
+
+                    <div class="chart-container">
+                        <canvas id="departmentChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Semester-wise Students</h3>
+
+                    <p>Student distribution by semester</p>
+
+                    <div class="chart-container">
+                        <canvas id="semesterChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDENT RECORDS -->
+
+            <div class="panel student-panel">
+
+                <div class="student-heading">
+
+                    <div>
+                        <h3>Registered Students</h3>
+                        <p>Search and manage student records.</p>
+                    </div>
+
+                    <span id="recordCount">0 Students</span>
+
+                </div>
+
+
+                <!-- FILTERS -->
+
+                <div class="filters">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search name, USN or email..."
+                    >
+
+                    <select id="departmentFilter">
+
+                        <option value="">All Departments</option>
+
+                    </select>
+
+                    <select id="semesterFilter">
+
+                        <option value="">All Semesters</option>
+
+                    </select>
+
+                    <select id="eligibilityFilter">
+
+                        <option value="">All Students</option>
+                        <option value="Eligible">Eligible</option>
+                        <option value="Not Eligible">Not Eligible</option>
+
+                    </select>
+
+                    <button onclick="resetFilters()" class="reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Student</th>
+                                <th>USN</th>
+                                <th>Department</th>
+                                <th>Semester</th>
+                                <th>CGPA</th>
+                                <th>Eligible Drives</th>
+                                <th>Eligibility</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="studentTable">
+
+                            <tr>
+                                <td colspan="8" class="loading">
+                                    Loading students...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer">
+                Campus Placement Management System
+                <span>Placement Cell Portal</span>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- STUDENT DETAILS MODAL -->
+
+<div class="modal" id="studentModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Student Details</h2>
+                <p>Student academic and placement information</p>
+            </div>
+
+            <button class="close-btn" onclick="closeModal()">
+                ×
+            </button>
+
+        </div>
+
+        <div id="studentDetails">
+
+            Loading student details...
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/frontend/placement-students.js"></script>
+
+</body>
+</html>

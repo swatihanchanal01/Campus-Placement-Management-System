@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Drives | Campus Placement Portal</title>
+    <link rel="stylesheet" href="/frontend/placement-drives.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <h2>Placement Drives</h2>
+        <p>Explore opportunities and apply for eligible companies.</p>
+    </div>
+
+    <a href="/student/dashboard" class="back-button">
+        Back to Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="welcome-card">
+        <h1>Explore Career Opportunities</h1>
+        <p>
+            View available placement drives, check your eligibility
+            and submit applications.
+        </p>
+    </section>
+
+    <section class="summary-grid">
+        <div class="summary-card">
+            <span>Available Drives</span>
+            <h2 id="totalDrives">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>Eligible Drives</span>
+            <h2 id="eligibleDrives">0</h2>
+        </div>
+
+        <div class="summary-card">
+            <span>My Applications</span>
+            <h2 id="myApplicationCount">0</h2>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div>
+                <h2>Available Placement Drives</h2>
+                <p>Check the eligibility requirements before applying.</p>
+            </div>
+
+            <button id="refreshButton" class="refresh-button">
+                Refresh
+            </button>
+        </div>
+
+        <div id="driveMessage" class="message"></div>
+
+        <div id="drivesContainer" class="drives-grid">
+            <p>Loading placement drives...</p>
+        </div>
+    </section>
+
+</main>
+
+<script src="/frontend/placement-drives.js"></script>
+
+</body>
+</html>

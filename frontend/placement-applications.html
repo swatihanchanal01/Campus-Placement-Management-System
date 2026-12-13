@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Application Management</title>
+
+    <link rel="stylesheet" href="/frontend/placement-applications.css">
+
+    <style>
+        .sidebar .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar .menu-item {
+            display: block;
+            padding: 12px 14px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar .menu-item.active {
+            background: #e9e5ff;
+            color: #6045d8;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>Placement Cell</h2>
+                <p>Management Portal</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="/placement/dashboard" class="menu-item">▦ Dashboard</a>
+
+            <a href="/placement/students" class="menu-item">👨‍🎓 Student Management</a>
+
+            <a href="/placement/companies" class="menu-item">🏢 Company Management</a>
+
+            <a href="/placement/drives" class="menu-item">📢 Placement Drives</a>
+
+            <a href="/placement/applications" class="menu-item active">📄 Applications</a>
+
+            <a href="/placement/interviews" class="menu-item">🎯 Interview & Recruitment Rounds</a>
+
+            <a href="/placement/mock-tests" class="menu-item">📝 Mock Tests</a>
+
+            <a href="/placement/reports" class="menu-item">📊 Reports & Analytics</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="admin-avatar">PC</div>
+                <div>
+                    <strong>Placement Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Application Management</h1>
+                <p>Manage and track student placement applications.</p>
+            </div>
+
+            <button id="refreshBtn" class="primary-btn">
+                ↻ Refresh
+            </button>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Applications</span>
+                <h2 id="totalApplications">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Applied</span>
+                <h2 id="appliedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Shortlisted</span>
+                <h2 id="shortlistedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Selected</span>
+                <h2 id="selectedCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Rejected</span>
+                <h2 id="rejectedCount">0</h2>
+            </div>
+
+        </section>
+
+
+        <section class="content-card">
+
+            <div class="section-header">
+                <div>
+                    <h2>Student Applications</h2>
+                    <p>Search, review and update applications.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search student, USN, company or role..."
+                >
+
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Applied">Applied</option>
+                    <option value="Shortlisted">Shortlisted</option>
+                    <option value="Selected">Selected</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>USN</th>
+                            <th>Company</th>
+                            <th>Job Role</th>
+                            <th>Package</th>
+                            <th>Applied On</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="applicationsTable">
+                        <tr>
+                            <td colspan="8">Loading applications...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div class="modal-overlay" id="detailsModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>Application Details</h2>
+            <button id="closeModalBtn">×</button>
+        </div>
+
+        <div id="detailsContent"></div>
+
+    </div>
+
+</div>
+
+
+<script src="/frontend/placement-applications.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Reports & Analytics</title>
+
+    <link rel="stylesheet" href="/frontend/placement-reports.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #6045d8;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .sidebar .brand h2 {
+            margin: 0;
+        }
+
+        .sidebar .brand p {
+            margin: 3px 0 0;
+            font-size: 12px;
+        }
+
+        .sidebar .menu-heading {
+            margin-bottom: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .sidebar .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar .menu-item {
+            display: block;
+            padding: 12px 14px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar .menu-item.active {
+            background: #e9e5ff;
+            color: #6045d8;
+            font-weight: 600;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e9e5ff;
+            color: #6045d8;
+            font-weight: bold;
+        }
+
+        .admin-profile small {
+            display: block;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">P</div>
+
+            <div>
+                <h2>Placement Cell</h2>
+                <p>Management Portal</p>
+            </div>
+
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="/placement/dashboard" class="menu-item">▦ Dashboard</a>
+
+            <a href="/placement/students" class="menu-item">👨‍🎓 Student Management</a>
+
+            <a href="/placement/companies" class="menu-item">🏢 Company Management</a>
+
+            <a href="/placement/drives" class="menu-item">📢 Placement Drives</a>
+
+            <a href="/placement/applications" class="menu-item">📄 Applications</a>
+
+            <a href="/placement/interviews" class="menu-item">🎯 Interview & Recruitment Rounds</a>
+
+            <a href="/placement/mock-tests" class="menu-item">📝 Mock Tests</a>
+
+            <a href="/placement/reports" class="menu-item active">📊 Reports & Analytics</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">PC</div>
+
+                <div>
+                    <strong>Placement Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="page-header">
+
+            <div>
+                <h1>Reports & Analytics</h1>
+                <p>Monitor placement performance and recruitment statistics.</p>
+            </div>
+
+            <button id="downloadBtn">
+                Download Placement Report
+            </button>
+
+        </header>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span>Total Students</span>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Total Applications</span>
+                <h2 id="totalApplications">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Placed Students</span>
+                <h2 id="placedStudents">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Placement Percentage</span>
+                <h2 id="placementPercentage">0%</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Shortlisted</span>
+                <h2 id="shortlisted">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Rejected</span>
+                <h2 id="rejected">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Highest Package</span>
+                <h2 id="highestPackage">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Average Package</span>
+                <h2 id="averagePackage">0</h2>
+            </div>
+
+        </section>
+
+
+        <section class="charts-grid">
+
+            <div class="chart-card">
+                <h2>Application Status</h2>
+                <canvas id="applicationChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Department-wise Placement</h2>
+                <canvas id="departmentChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Company-wise Applications</h2>
+                <canvas id="companyChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Recruitment Round Results</h2>
+                <canvas id="roundChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <section class="table-card">
+
+            <h2>Department-wise Statistics</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Total Students</th>
+                            <th>Students Applied</th>
+                            <th>Placed Students</th>
+                            <th>Placement Percentage</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="departmentTable">
+                        <tr>
+                            <td colspan="5">Loading...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <section class="table-card">
+
+            <h2>Company-wise Statistics</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Total Applications</th>
+                            <th>Selected</th>
+                            <th>Shortlisted</th>
+                            <th>Rejected</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="companyTable">
+                        <tr>
+                            <td colspan="5">Loading...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="/frontend/placement-reports.js"></script>
+
+</body>
+</html>

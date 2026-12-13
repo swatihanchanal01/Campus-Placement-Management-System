@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mock Tests - Placement Cell</title>
+
+    <link rel="stylesheet" href="/frontend/placement-assessments.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>Placement Cell</h2>
+                <p>Management Portal</p>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="/placement/dashboard" class="menu-item">▦ Dashboard</a>
+
+            <a href="/placement/students" class="menu-item">👨‍🎓 Student Management</a>
+
+            <a href="/placement/companies" class="menu-item">🏢 Company Management</a>
+
+            <a href="/placement/drives" class="menu-item">📢 Placement Drives</a>
+
+            <a href="/placement/applications" class="menu-item">📄 Applications</a>
+
+            <a href="/placement/interviews" class="menu-item">🎯 Interview & Recruitment Rounds</a>
+
+            <a href="/placement/mock-tests" class="menu-item active">📝 Mock Tests</a>
+
+            <a href="/placement/reports" class="menu-item">📊 Reports & Analytics</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+                <div class="admin-avatar">PC</div>
+                <div>
+                    <strong>Placement Admin</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">↪ Logout</button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Mock Test Management</h1>
+                <p>Create and manage practice assessments.</p>
+            </div>
+        </header>
+
+
+        <section class="section">
+
+            <div class="form-card">
+
+                <h3>Create Mock Test</h3>
+
+                <form id="testForm">
+
+                    <input type="hidden" id="testId">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Test Title</label>
+                            <input type="text" id="testTitle" required>
+                        </div>
+
+                        <div>
+                            <label>Duration (Minutes)</label>
+                            <input type="number" id="testDuration" min="1" required>
+                        </div>
+
+                        <div>
+                            <label>Total Marks</label>
+                            <input type="number" id="testMarks" min="1" required>
+                        </div>
+
+                        <div>
+                            <label>Status</label>
+                            <select id="testStatus">
+                                <option value="Draft">Draft</option>
+                                <option value="Published">Published</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <label>Description</label>
+
+                    <textarea id="testDescription" rows="3"></textarea>
+
+                    <button type="submit" class="primary-btn">
+                        Save Mock Test
+                    </button>
+
+                    <button type="button" id="cancelTestEdit" class="secondary-btn">
+                        Clear
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h2>Available Mock Tests</h2>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Test Title</th>
+                                <th>Duration</th>
+                                <th>Total Marks</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="testsTable">
+                            <tr>
+                                <td colspan="6">Loading tests...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="/frontend/placement-assessments.js"></script>
+
+</body>
+</html>

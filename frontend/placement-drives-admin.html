@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Drive Management</title>
+
+    <link rel="stylesheet" href="/frontend/placement-drives-admin.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+
+            <div>
+                <h2>Placement Cell</h2>
+                <p>Management Portal</p>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="/placement/dashboard" class="menu-item">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="/placement/students" class="menu-item">
+                <span>👨‍🎓</span>
+                Student Management
+            </a>
+
+            <a href="/placement/companies" class="menu-item">
+                <span>🏢</span>
+                Company Management
+            </a>
+
+            <a href="/placement/drives" class="menu-item active">
+                <span>📢</span>
+                Placement Drives
+            </a>
+
+            <a href="/placement/applications" class="menu-item">
+                <span>📄</span>
+                Applications
+            </a>
+
+            <a href="/placement/mock-tests" class="menu-item">
+                <span>📝</span>
+                Mock Tests
+            </a>
+
+            <a href="/placement/Interview & Recruitment Rounds" class="menu-item">
+                <span>📚</span>
+                Interview & Recruitment Rounds
+            </a>
+
+            <a href="/placement/reports" class="menu-item">
+                <span>📊</span>
+                Reports & Analytics
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">PC</div>
+
+                <div>
+                    <h4>Placement Admin</h4>
+                    <p>Administrator</p>
+                </div>
+
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Placement Drive Management</h1>
+                <p>Manage company recruitment drives and applications.</p>
+            </div>
+
+            <button id="addDriveBtn" class="primary-btn">
+                + Add New Drive
+            </button>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▤</div>
+                <div>
+                    <p>Total Drives</p>
+                    <h2 id="totalDrives">0</h2>
+                    <span>All placement drives</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <div>
+                    <p>Open Drives</p>
+                    <h2 id="openDrives">0</h2>
+                    <span>Currently accepting applications</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">◷</div>
+                <div>
+                    <p>Upcoming Drives</p>
+                    <h2 id="upcomingDrives">0</h2>
+                    <span>Scheduled recruitment drives</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">⌛</div>
+                <div>
+                    <p>Expired Drives</p>
+                    <h2 id="expiredDrives">0</h2>
+                    <span>Application deadline passed</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">♙</div>
+                <div>
+                    <p>Total Applications</p>
+                    <h2 id="totalApplications">0</h2>
+                    <span>Applications received</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DRIVE MANAGEMENT -->
+
+        <section class="content-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Placement Drives</h2>
+                    <p>View and manage company recruitment opportunities.</p>
+                </div>
+
+                <button id="refreshBtn" class="refresh-btn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <div class="filter-section">
+
+                <div class="search-box">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search company, job role or location..."
+                    >
+
+                </div>
+
+                <select id="statusFilter">
+                    <option value="">All Status</option>
+                    <option value="Open">Open</option>
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Expired">Expired</option>
+                </select>
+
+            </div>
+
+
+            <div id="drivesContainer" class="drives-grid">
+
+                <div class="loading">
+                    Loading placement drives...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT DRIVE MODAL -->
+
+<div class="modal-overlay" id="driveModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Add Placement Drive</h2>
+                <p>Enter the recruitment drive details.</p>
+            </div>
+
+            <button id="closeModalBtn" class="close-btn">
+                &times;
+            </button>
+
+        </div>
+
+
+        <form id="driveForm">
+
+            <input type="hidden" id="driveId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <select id="companyName" required>
+                        <option value="">Select Company</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Role *</label>
+                    <input
+                        type="text"
+                        id="jobRole"
+                        placeholder="Example: Software Developer"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Package *</label>
+                    <input
+                        type="text"
+                        id="package"
+                        placeholder="Example: 6 LPA"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Job Location *</label>
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Example: Bengaluru"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Minimum CGPA *</label>
+                    <input
+                        type="number"
+                        id="minCgpa"
+                        min="0"
+                        max="10"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Minimum Semester *</label>
+                    <select id="minSemester" required>
+                        <option value="1">1st Semester</option>
+                        <option value="2">2nd Semester</option>
+                        <option value="3">3rd Semester</option>
+                        <option value="4">4th Semester</option>
+                        <option value="5" selected>5th Semester</option>
+                        <option value="6">6th Semester</option>
+                        <option value="7">7th Semester</option>
+                        <option value="8">8th Semester</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Drive Date</label>
+                    <input type="date" id="driveDate">
+                </div>
+
+                <div class="form-group">
+                    <label>Application Deadline *</label>
+                    <input type="date" id="deadline" required>
+                </div>
+
+            </div>
+
+
+            <div class="form-group department-group">
+
+                <label>Eligible Departments *</label>
+
+                <p class="field-hint">
+                    Select ALL or choose individual departments.
+                </p>
+
+                <div class="department-options">
+
+                    <label><input type="checkbox" name="department" value="ALL"> All Departments</label>
+                    <label><input type="checkbox" name="department" value="CSE"> CSE</label>
+                    <label><input type="checkbox" name="department" value="ISE"> ISE</label>
+                    <label><input type="checkbox" name="department" value="ECE"> ECE</label>
+                    <label><input type="checkbox" name="department" value="EEE"> EEE</label>
+                    <label><input type="checkbox" name="department" value="ME"> ME</label>
+                    <label><input type="checkbox" name="department" value="CE"> CE</label>
+                    <label><input type="checkbox" name="department" value="AIML"> AIML</label>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Job Description *</label>
+
+                <textarea
+                    id="jobDescription"
+                    rows="5"
+                    placeholder="Enter job responsibilities, required skills and other details..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" id="cancelBtn" class="secondary-btn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveBtn" class="primary-btn">
+                    Save Drive
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- VIEW APPLICATIONS MODAL -->
+
+<div class="modal-overlay" id="applicationsModal">
+
+    <div class="modal applications-modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Drive Applications</h2>
+                <p id="applicationsTitle">Student applications</p>
+            </div>
+
+            <button id="closeApplicationsBtn" class="close-btn">
+                &times;
+            </button>
+
+        </div>
+
+        <div id="applicationsContainer">
+            <div class="loading">
+                Loading applications...
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/frontend/placement-drives-admin.js"></script>
+
+</body>
+</html>

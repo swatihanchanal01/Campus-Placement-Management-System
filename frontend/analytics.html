@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Placement Analytics</title>
+
+<link rel="stylesheet" href="/frontend/analytics.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <h2>Placement Analytics</h2>
+
+    <a href="/student/dashboard" class="back-button">
+        Back to Dashboard
+    </a>
+
+</header>
+
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Placement Performance</h1>
+        <p>Track your placement preparation and application progress.</p>
+    </section>
+
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Total Placement Drives</p>
+            <h2 id="totalDrives">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Eligible Drives</p>
+            <h2 id="eligibleDrives">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Applications</p>
+            <h2 id="totalApplications">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Application Success Rate</p>
+            <h2 id="successRate">0%</h2>
+        </div>
+
+    </section>
+
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Average Package</p>
+            <h2 id="averagePackage">0 LPA</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Highest Available Package</p>
+            <h2 id="highestPackage">0 LPA</h2>
+        </div>
+
+    </section>
+
+
+    <section class="charts-grid">
+
+        <div class="chart-card">
+            <h3>Application Status</h3>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Application Overview</h3>
+            <canvas id="overviewChart"></canvas>
+        </div>
+
+    </section>
+
+
+    <section class="history-section">
+
+        <h2>Recent Application History</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Job Role</th>
+                        <th>Package</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyBody">
+
+                    <tr>
+                        <td colspan="5">Loading applications...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <p id="analyticsMessage"></p>
+
+</main>
+
+
+<script src="/frontend/analytics.js"></script>
+
+</body>
+</html>

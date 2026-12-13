@@ -1,0 +1,280 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #17243b;
+}
+
+.topbar {
+    height: 66px;
+    background: #123f83;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    box-shadow: 0 3px 12px #102d501a;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.brand {
+    font-weight: 700;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 38px auto;
+    padding: 0 22px;
+}
+
+.intro {
+    margin-bottom: 26px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    color: #3974bd;
+    margin: 0 0 8px;
+}
+
+.intro h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.intro > p:last-child {
+    color: #66758c;
+    line-height: 1.6;
+}
+
+.progress-card,
+.section {
+    background: white;
+    border-radius: 15px;
+    padding: 24px;
+    margin: 22px 0;
+    box-shadow: 0 5px 22px #1a3b6410;
+}
+
+.progress-heading,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.progress-heading h2,
+.section h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.progress-heading p {
+    margin: 0;
+    color: #718096;
+}
+
+.progress-heading strong {
+    font-size: 30px;
+    color: #1764c0;
+}
+
+.progress-track {
+    height: 12px;
+    background: #e8eef7;
+    border-radius: 20px;
+    margin: 20px 0 10px;
+    overflow: hidden;
+}
+
+.progress-track div {
+    height: 100%;
+    width: 0;
+    background: #1764c0;
+    border-radius: 20px;
+    transition: width 0.25s;
+}
+
+.progress-count {
+    font-size: 13px;
+    color: #718096;
+}
+
+.eligibility-list,
+.task-list {
+    display: grid;
+    gap: 13px;
+    margin-top: 20px;
+}
+
+.eligibility-card,
+.task-card {
+    border: 1px solid #e3eaf3;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.eligibility-card h3,
+.task-card h3 {
+    margin: 0 0 7px;
+    font-size: 16px;
+}
+
+.role {
+    font-size: 13px;
+    color: #718096;
+    margin: 0 0 10px;
+}
+
+.reason {
+    margin: 6px 0;
+    color: #9a5a13;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.eligible-note {
+    color: #17804a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.task-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.task-card p {
+    color: #65748a;
+    line-height: 1.55;
+    font-size: 14px;
+    margin: 8px 0 14px;
+}
+
+.category {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #3974bd;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.priority {
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #fff2d9;
+    color: #925b08;
+    white-space: nowrap;
+}
+
+.task-action {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #53647a;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.task-action input {
+    width: 17px;
+    height: 17px;
+    accent-color: #1764c0;
+    cursor: pointer;
+}
+
+.task-card.done {
+    background: #f7fbff;
+    border-color: #b8d5f5;
+}
+
+.task-card.done h3 {
+    text-decoration: line-through;
+    color: #718096;
+}
+
+.secondary-button {
+    border: 1px solid #1764c0;
+    color: #1764c0;
+    background: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: #edf5ff;
+}
+
+.loading,
+.empty {
+    padding: 20px;
+    color: #718096;
+    background: #f8faff;
+    border-radius: 10px;
+}
+
+.message {
+    min-height: 22px;
+    color: #1764c0;
+}
+
+.error {
+    color: #b42318;
+}
+
+@media (max-width: 650px) {
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .brand {
+        font-size: 13px;
+    }
+
+    .page {
+        margin: 24px auto;
+        padding: 0 14px;
+    }
+
+    .intro h1 {
+        font-size: 26px;
+    }
+
+    .progress-card,
+    .section {
+        padding: 18px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-top {
+        flex-direction: column;
+    }
+
+    .progress-heading strong {
+        font-size: 25px;
+    }
+
+}

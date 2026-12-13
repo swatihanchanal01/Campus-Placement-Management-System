@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard | Campus Placement Portal</title>
+
+<style>
+:root {
+    --primary:#123f83;
+    --blue:#1764c0;
+    --light-blue:#eaf2ff;
+    --background:#f4f7fc;
+    --white:#fff;
+    --text:#1d2b43;
+    --muted:#718096;
+    --border:#e5ebf4;
+    --green:#15966a;
+    --orange:#e99a35;
+    --shadow:0 5px 22px rgba(25,55,100,.07);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Arial,sans-serif;
+}
+
+body {
+    background:var(--background);
+    color:var(--text);
+}
+
+button { font:inherit; cursor:pointer; }
+
+.app {
+    display:flex;
+    min-height:100vh;
+}
+
+.sidebar {
+    width:255px;
+    background:white;
+    border-right:1px solid var(--border);
+    padding:23px 16px;
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:0;
+    overflow-y:auto;
+    z-index:10;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    padding:0 8px 24px;
+    border-bottom:1px solid var(--border);
+}
+
+.brand img {
+    width:48px;
+    height:48px;
+    object-fit:contain;
+}
+
+.brand h3 {
+    color:var(--primary);
+    font-size:14px;
+    line-height:1.4;
+}
+
+.brand p {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:3px;
+}
+
+.nav-title {
+    color:#9aa6b8;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.2px;
+    margin:27px 10px 12px;
+}
+
+.nav-link {
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 13px;
+    margin-bottom:5px;
+    color:#64748b;
+    text-decoration:none;
+    border:none;
+    background:transparent;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:600;
+    text-align:left;
+    transition:.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background:var(--light-blue);
+    color:var(--blue);
+}
+
+.nav-icon {
+    font-size:17px;
+    width:20px;
+    text-align:center;
+}
+
+.sidebar-bottom {
+    margin-top:35px;
+    padding:15px 10px;
+    border-top:1px solid var(--border);
+}
+
+.logout-btn {
+    width:100%;
+    padding:11px;
+    border:none;
+    background:#fff0f0;
+    color:#d34848;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.main {
+    margin-left:255px;
+    width:calc(100% - 255px);
+    min-width:0;
+    padding:26px 32px 40px;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:28px;
+}
+
+.topbar h2 {
+    font-size:22px;
+    color:var(--primary);
+}
+
+.topbar p {
+    font-size:12px;
+    color:var(--muted);
+    margin-top:5px;
+}
+
+.topbar-right {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.notification {
+    width:39px;
+    height:39px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:10px;
+    font-size:17px;
+}
+
+.avatar {
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:var(--light-blue);
+    color:var(--blue);
+    display:grid;
+    place-items:center;
+    font-weight:700;
+}
+
+.welcome {
+    background:linear-gradient(115deg,#123f83,#2675ce);
+    color:white;
+    border-radius:15px;
+    padding:27px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    margin-bottom:25px;
+    box-shadow:var(--shadow);
+}
+
+.welcome h1 {
+    font-size:24px;
+    margin-bottom:9px;
+}
+
+.welcome p {
+    font-size:13px;
+    color:#e3edff;
+    line-height:1.6;
+}
+
+.welcome-tag {
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.25);
+    padding:10px 15px;
+    border-radius:9px;
+    font-size:12px;
+}
+
+.student-details {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-bottom:27px;
+}
+
+.detail-card,
+.stat-card,
+.panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    box-shadow:var(--shadow);
+}
+
+.detail-card { padding:17px 19px; }
+
+.detail-label {
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:8px;
+}
+
+.detail-value {
+    font-size:14px;
+    font-weight:700;
+    color:var(--primary);
+    overflow-wrap:anywhere;
+}
+
+.section-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:27px 0 15px;
+    gap:10px;
+}
+
+.section-heading h2 {
+    color:var(--primary);
+    font-size:17px;
+}
+
+.section-heading p {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+}
+
+.stat-card {
+    padding:19px;
+    min-width:0;
+}
+
+.stat-icon {
+    width:39px;
+    height:39px;
+    display:grid;
+    place-items:center;
+    border-radius:10px;
+    background:var(--light-blue);
+    font-size:19px;
+    margin-bottom:15px;
+}
+
+.stat-card h3 {
+    font-size:25px;
+    color:var(--primary);
+    margin-bottom:5px;
+}
+
+.stat-card p {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.stat-note {
+    font-size:10px;
+    color:#9aa6b8;
+    margin-top:10px;
+}
+
+.content-grid {
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:17px;
+    margin-top:20px;
+}
+
+.panel {
+    padding:21px;
+    min-width:0;
+}
+
+.panel h3 {
+    color:var(--primary);
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.panel-subtitle {
+    color:var(--muted);
+    font-size:11px;
+    margin-bottom:20px;
+}
+
+.readiness-content {
+    display:flex;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.progress-circle {
+    width:145px;
+    height:145px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:conic-gradient(#dce6f5 0deg 360deg);
+    display:grid;
+    place-items:center;
+    position:relative;
+}
+
+.progress-circle::before {
+    content:"";
+    width:115px;
+    height:115px;
+    border-radius:50%;
+    background:white;
+    position:absolute;
+}
+
+.progress-inner {
+    position:relative;
+    text-align:center;
+}
+
+.progress-inner strong {
+    display:block;
+    color:var(--primary);
+    font-size:29px;
+}
+
+.progress-inner span {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.readiness-info {
+    flex:1;
+    min-width:130px;
+}
+
+.readiness-info p {
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.7;
+}
+
+.status-label {
+    display:inline-block;
+    margin-top:12px;
+    padding:6px 10px;
+    background:#f0f4fa;
+    color:#65758b;
+    border-radius:20px;
+    font-size:10px;
+}
+
+.lower-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:17px;
+    margin-top:17px;
+}
+
+.data-list { display:grid; gap:10px; }
+
+.data-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:11px 12px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:white;
+}
+
+.data-row strong {
+    display:block;
+    color:var(--primary);
+    font-size:12px;
+}
+
+.data-row small {
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:4px;
+}
+
+.data-value {
+    color:var(--blue);
+    font-size:12px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.pill {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:700;
+    background:#eaf2ff;
+    color:#1764c0;
+    white-space:nowrap;
+}
+
+.pill.good {
+    background:#e8f8f0;
+    color:#12845c;
+}
+
+.pill.warn {
+    background:#fff3e5;
+    color:#a96512;
+}
+
+.empty-state {
+    padding:22px 12px;
+    background:#f9fbff;
+    border:1px dashed #d9e2ef;
+    border-radius:9px;
+    text-align:center;
+}
+
+.empty-state span {
+    display:block;
+    font-size:27px;
+    margin-bottom:10px;
+}
+
+.empty-state strong {
+    font-size:12px;
+    color:var(--primary);
+}
+
+.empty-state p {
+    font-size:10px;
+    color:var(--muted);
+    margin-top:7px;
+    line-height:1.5;
+}
+
+.action-link {
+    color:var(--blue);
+    text-decoration:none;
+    font-size:11px;
+    font-weight:700;
+}
+
+.footer {
+    text-align:center;
+    color:#9aa6b8;
+    font-size:10px;
+    padding:30px 0 5px;
+}
+
+.menu-toggle {
+    display:none;
+    border:1px solid var(--border);
+    background:white;
+    padding:8px 11px;
+    border-radius:8px;
+    font-size:18px;
+    color:var(--primary);
+}
+
+.sidebar-overlay { display:none; }
+
+.data-error {
+    color:#b45309;
+    font-size:11px;
+    padding:10px;
+    background:#fff8eb;
+    border-radius:8px;
+}
+
+@media(max-width:1100px) {
+    .stats-grid { grid-template-columns:repeat(2,1fr); }
+    .main { padding:22px; }
+}
+
+@media(max-width:760px) {
+    .sidebar {
+        transform:translateX(-100%);
+        transition:transform .25s;
+    }
+
+    .sidebar.open { transform:translateX(0); }
+
+    .sidebar-overlay.show {
+        display:block;
+        position:fixed;
+        inset:0;
+        background:rgba(10,25,50,.35);
+        z-index:5;
+    }
+
+    .main {
+        margin-left:0;
+        width:100%;
+        padding:18px;
+    }
+
+    .menu-toggle { display:block; }
+
+    .topbar-left {
+        display:flex;
+        align-items:center;
+        gap:10px;
+    }
+
+    .student-details { grid-template-columns:1fr; }
+
+    .content-grid,
+    .lower-grid { grid-template-columns:1fr; }
+
+    .welcome {
+        padding:23px 20px;
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
+@media(max-width:420px) {
+    .stats-grid {
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+    .stat-card { padding:13px; }
+    .stat-card h3 { font-size:21px; }
+    .topbar-right { gap:7px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"
+     onclick="closeSidebar()"></div>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+        <img src="/frontend/static/images/college-logo.jpg"
+             alt="College Logo"
+             onerror="this.style.display='none'">
+
+        <div>
+            <h3>BLDEA's V P Dr PG Halakatti College</h3>
+            <p>Campus Placement Portal</p>
+        </div>
+    </div>
+
+    <p class="nav-title">MAIN MENU</p>
+
+    <a href="/student/dashboard" class="nav-link active">
+        <span class="nav-icon">⌂</span>
+        Dashboard
+    </a>
+
+    <a href="/student/placements" class="nav-link">
+        <span class="nav-icon">▣</span>
+        Placements
+    </a>
+
+    <a href="/student/applications" class="nav-link">
+        <span class="nav-icon">▤</span>
+        My Applications
+    </a>
+
+    <a href="/student/profile" class="nav-link">
+        <span class="nav-icon">♙</span>
+        My Profile
+    </a>
+
+    <p class="nav-title">INSIGHTS</p>
+
+    <a href="/student/analytics" class="nav-link">
+        <span class="nav-icon">▥</span>
+        Placement Analytics
+    </a>
+
+    <a href="/student/roadmap" class="nav-link">
+        <span class="nav-icon">🗺️</span>
+        My Placement Roadmap
+    </a>
+
+    <a href="/student/notifications" class="nav-link">
+        <span class="nav-icon">♧</span>
+        Notifications
+    </a>
+
+    <a href="/student/settings" class="nav-link">
+        <span class="nav-icon">⚙</span>
+        Settings
+    </a>
+
+    <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="logoutStudent()">
+            ↪ &nbsp; Logout
+        </button>
+    </div>
+
+</aside>
+
+<main class="main" id="dashboard">
+
+<header class="topbar">
+
+    <div class="topbar-left">
+        <button class="menu-toggle" onclick="openSidebar()">☰</button>
+
+        <div>
+            <h2>Student Dashboard</h2>
+            <p>Welcome to your campus placement portal</p>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+        <button class="notification"
+                onclick="window.location.href='/student/notifications'"
+                title="Notifications">♧</button>
+
+        <div class="avatar" id="avatar">S</div>
+    </div>
+
+</header>
+
+<section class="welcome">
+    <div>
+        <h1 id="welcomeName">Welcome, Student!</h1>
+        <p>
+            Your placement journey starts here.
+            Explore opportunities, build your skills and prepare for success.
+        </p>
+    </div>
+
+    <div class="welcome-tag">✦ Student Portal</div>
+</section>
+
+<div class="section-heading">
+    <div>
+        <h2>My Academic Information</h2>
+        <p>Your registered student details</p>
+    </div>
+</div>
+
+<section class="student-details">
+
+    <div class="detail-card">
+        <p class="detail-label">STUDENT NAME</p>
+        <p class="detail-value" id="studentName">Loading...</p>
+    </div>
+
+    <div class="detail-card">
+        <p class="detail-label">UNIVERSITY SEAT NUMBER</p>
+        <p class="detail-value" id="studentUSN">Loading...</p>
+    </div>
+
+    <div class="detail-card">
+        <p class="detail-label">REGISTERED EMAIL</p>
+        <p class="detail-value" id="studentEmail">Loading...</p>
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <div>
+        <h2>Placement Overview</h2>
+        <p>Your placement activity at a glance</p>
+    </div>
+</div>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <h3 id="overviewReadiness">--</h3>
+        <p>Placement Readiness Score</p>
+        <div class="stat-note" id="overviewReadinessNote">Calculating...</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🏢</div>
+        <h3 id="overviewEligible">--</h3>
+        <p>Eligible Companies</p>
+        <div class="stat-note" id="overviewEligibleNote">Checking drives...</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📄</div>
+        <h3 id="overviewApplications">--</h3>
+        <p>Applications Count</p>
+        <div class="stat-note" id="overviewApplicationsNote">Loading...</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <h3 id="overviewUpcoming">--</h3>
+        <p>Upcoming Placement Drives</p>
+        <div class="stat-note" id="overviewUpcomingNote">Loading...</div>
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <div>
+        <h2>Performance & Preparation</h2>
+        <p>Understand your placement preparation</p>
+    </div>
+</div>
+
+<section class="content-grid">
+
+    <div class="panel">
+        <h3>Placement Readiness Score</h3>
+        <p class="panel-subtitle">
+            Your overall placement preparation progress
+        </p>
+
+        <div class="readiness-content">
+
+            <div class="progress-circle" id="readinessCircle">
+                <div class="progress-inner">
+                    <strong id="readinessScore">--</strong>
+                    <span id="readinessLabel">Calculating</span>
+                </div>
+            </div>
+
+            <div class="readiness-info">
+                <p id="readinessDescription">
+                    Calculating your preparation score from your saved profile.
+                </p>
+
+                <span class="status-label" id="readinessStatus">
+                    Loading assessment...
+                </span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Placement Analytics</h3>
+        <p class="panel-subtitle">
+            Your placement performance and activity
+        </p>
+
+        <div class="data-list" id="dashboardAnalytics">
+            <div class="empty-state">
+                <span>📊</span>
+                <strong>Loading analytics...</strong>
+                <p>Fetching your application activity.</p>
+            </div>
+        </div>
+
+        <p style="margin-top:12px">
+            <a class="action-link" href="/student/analytics">
+                View detailed placement analytics →
+            </a>
+        </p>
+    </div>
+
+</section>
+
+<section class="lower-grid">
+
+    <div class="panel">
+        <h3>Skill Gap Analysis</h3>
+        <p class="panel-subtitle">
+            Identify the skills you need to improve
+        </p>
+
+        <div class="data-list" id="skillGapList">
+            <div class="empty-state">
+                <span>🧠</span>
+                <strong>Analysing your skills...</strong>
+                <p>Checking your profile and placement roles.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Personalized Recommendations</h3>
+        <p class="panel-subtitle">
+            Suggestions to improve your placement preparation
+        </p>
+
+        <div class="data-list" id="recommendationList">
+            <div class="empty-state">
+                <span>💡</span>
+                <strong>Preparing recommendations...</strong>
+                <p>Suggestions based on your profile and activity.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <div>
+        <h2>Upcoming Placement Drives</h2>
+        <p>Stay updated with placement opportunities</p>
+    </div>
+</div>
+
+<section class="panel">
+    <div class="data-list" id="upcomingDrivesList">
+        <div class="empty-state">
+            <span>🏢</span>
+            <strong>Loading placement drives...</strong>
+            <p>Fetching published opportunities.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    © 2026 BLDEA's V P Dr PG Halakatti College of Engineering & Technology.
+    All Rights Reserved.
+</footer>
+
+</main>
+</div>
+
+<script>
+
+/* BASIC HELPERS */
+
+const byId = id => document.getElementById(id);
+
+const firstValue = (...values) =>
+    values.find(v =>
+        v !== undefined &&
+        v !== null &&
+        String(v).trim() !== ""
+    );
+
+const toNumber = value => {
+    const n = Number(value);
+    return Number.isFinite(n) ? n : null;
+};
+
+const escapeHTML = value =>
+    String(value ?? "").replace(/[&<>"']/g, ch => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    }[ch]));
+
+function setText(id, value) {
+    const element = byId(id);
+    if (element) element.textContent = value;
+}
+
+function parseList(value) {
+    if (Array.isArray(value)) {
+        return value.map(x => String(x).trim()).filter(Boolean);
+    }
+
+    if (typeof value !== "string") return [];
+
+    return value
+        .split(/[,;\n|]/)
+        .map(x => x.trim())
+        .filter(Boolean);
+}
+
+/* API REQUEST */
+
+async function fetchJSON(url) {
+
+    const response = await fetch(url, {
+        method:"GET",
+        credentials:"same-origin",
+        headers:{"Accept":"application/json"}
+    });
+
+    let data = {};
+
+    try {
+        data = await response.json();
+    } catch(error) {}
+
+    if (response.status === 401) {
+        window.location.href = "/student/login";
+        throw new Error("Session expired. Please login again.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.message || `Request failed: ${url}`);
+    }
+
+    return data;
+}
+
+function unwrapObject(data, keys) {
+
+    if (!data || typeof data !== "object") return {};
+
+    for (const key of keys) {
+        if (
+            data[key] &&
+            typeof data[key] === "object" &&
+            !Array.isArray(data[key])
+        ) {
+            return data[key];
+        }
+    }
+
+    return data;
+}
+
+function unwrapArray(data, keys) {
+
+    if (Array.isArray(data)) return data;
+
+    for (const key of keys) {
+        if (Array.isArray(data?.[key])) {
+            return data[key];
+        }
+    }
+
+    return [];
+}
+
+/* PLACEMENT DRIVE HELPERS */
+
+function getDriveName(drive) {
+    return firstValue(
+        drive.company_name,
+        drive.company,
+        drive.name,
+        "Company"
+    );
+}
+
+function getDriveRole(drive) {
+    return firstValue(
+        drive.job_role,
+        drive.role,
+        drive.position,
+        "Placement opportunity"
+    );
+}
+
+function getDrivePackage(drive) {
+
+    const value = firstValue(
+        drive.package,
+        drive.salary,
+        drive.ctc
+    );
+
+    if (!value) return "Package not specified";
+
+    return String(value).toLowerCase().includes("lpa")
+        ? value
+        : `${value} LPA`;
+}
+
+function isFutureOrOpen(drive) {
+
+    const deadline = firstValue(
+        drive.application_deadline,
+        drive.deadline
+    );
+
+    if (!deadline) return true;
+
+    const date = new Date(deadline);
+
+    if (Number.isNaN(date.getTime())) return true;
+
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+    return date >= today;
+}
+
+function isDriveEligible(student, drive) {
+
+    const cgpa = toNumber(student.cgpa);
+
+    const minimumCGPA = toNumber(
+        firstValue(drive.min_cgpa, drive.minimum_cgpa)
+    );
+
+    const semester = toNumber(
+        firstValue(
+            student.semester_number,
+            student.semester,
+            student.current_semester
+        )
+    );
+
+    const minimumSemester = toNumber(
+        firstValue(drive.min_semester, drive.minimum_semester)
+    );
+
+    const department = String(
+        firstValue(
+            student.department_code,
+            student.department,
+            student.department_name,
+            ""
+        )
+    ).toUpperCase();
+
+    const allowedDepartments = parseList(
+        firstValue(
+            drive.eligible_departments,
+            drive.departments,
+            "ALL"
+        )
+    ).map(x => x.toUpperCase());
+
+    const departmentOK =
+        !allowedDepartments.length ||
+        allowedDepartments.includes("ALL") ||
+        !department ||
+        allowedDepartments.some(
+            x => x === department ||
+                 department.includes(x) ||
+                 x.includes(department)
+        );
+
+    const cgpaOK =
+        minimumCGPA === null ||
+        cgpa === null ||
+        cgpa >= minimumCGPA;
+
+    const semesterOK =
+        minimumSemester === null ||
+        semester === null ||
+        semester >= minimumSemester;
+
+    return departmentOK && cgpaOK && semesterOK;
+}
+
+/* READINESS SCORE */
+
+function calculateReadiness(student, profile) {
+
+    const cgpa = toNumber(student.cgpa);
+
+    const skills = parseList(
+        firstValue(
+            profile.technical_skills,
+            profile.skills,
+            profile.technicalSkills
+        )
+    );
+
+    const projects = parseList(
+        firstValue(
+            profile.projects,
+            profile.project_details
+        )
+    );
+
+    const certificates = parseList(
+        firstValue(
+            profile.certifications,
+            profile.certificates
+        )
+    );
+
+    const softSkills = parseList(
+        firstValue(
+            profile.soft_skills,
+            profile.softSkills
+        )
+    );
+
+    const internship = String(
+        firstValue(
+            profile.internship,
+            profile.internship_experience,
+            ""
+        )
+    ).trim();
+
+    const academicScore = cgpa === null
+        ? 0
+        : Math.max(0, Math.min(30, (cgpa / 10) * 30));
+
+    const skillScore = Math.min(30, skills.length * 5);
+    const projectScore = Math.min(15, projects.length * 5);
+    const certificateScore = Math.min(10, certificates.length * 5);
+
+    const internshipScore =
+        internship &&
+        !["no","none","na","n/a"].includes(internship.toLowerCase())
+            ? 5
+            : 0;
+
+    const profileScore =
+        (
+            ["name","usn","email"].filter(key => student[key]).length / 3
+        ) * 5 +
+        (softSkills.length ? 5 : 0);
+
+    const score = Math.round(
+        academicScore +
+        skillScore +
+        projectScore +
+        certificateScore +
+        internshipScore +
+        profileScore
+    );
+
+    return {
+        score:Math.max(0,Math.min(100,score)),
+        skills,
+        projects,
+        certificates,
+        softSkills
+    };
+}
+
+function renderReadiness(result) {
+
+    setText("readinessScore", `${result.score}%`);
+    setText("readinessLabel", "Readiness");
+
+    setText("overviewReadiness", `${result.score}%`);
+
+    setText(
+        "overviewReadinessNote",
+        "Based on your saved academic and profile details"
+    );
+
+    const degrees = result.score * 3.6;
+
+    byId("readinessCircle").style.background =
+        `conic-gradient(
+            #15966a 0deg ${degrees}deg,
+            #dce6f5 ${degrees}deg 360deg
+        )`;
+
+    setText(
+        "readinessStatus",
+        result.score >= 75
+            ? "Good preparation progress"
+            : result.score >= 45
+                ? "Preparation in progress"
+                : "More profile details needed"
+    );
+
+    setText(
+        "readinessDescription",
+        "Estimated score: academics 30%, technical skills 30%, projects 15%, certifications 10%, internship 5% and profile details 10%. This is a guidance score, not an official placement assessment."
+    );
+}
+
+/* PLACEMENT ANALYTICS */
+
+function renderAnalytics(applications, drives) {
+
+    const statuses = {};
+
+    applications.forEach(application => {
+
+        const status = String(
+            firstValue(application.status, "Applied")
+        ).trim();
+
+        statuses[status] = (statuses[status] || 0) + 1;
+    });
+
+    const html = [];
+
+    html.push(`
+        <div class="data-row">
+            <div>
+                <strong>Applications submitted</strong>
+                <small>Total applications from your account</small>
+            </div>
+            <span class="data-value">${applications.length}</span>
+        </div>
+    `);
+
+    html.push(`
+        <div class="data-row">
+            <div>
+                <strong>Available placement drives</strong>
+                <small>Published drives with open deadlines</small>
+            </div>
+            <span class="data-value">
+                ${drives.filter(isFutureOrOpen).length}
+            </span>
+        </div>
+    `);
+
+    Object.entries(statuses).forEach(([status,count]) => {
+
+        html.push(`
+            <div class="data-row">
+                <div>
+                    <strong>${escapeHTML(status)}</strong>
+                    <small>Application status</small>
+                </div>
+                <span class="data-value">${count}</span>
+            </div>
+        `);
+    });
+
+    if (!applications.length) {
+        html.push(`
+            <div class="data-row">
+                <div>
+                    <strong>No application activity yet</strong>
+                    <small>Apply to an eligible drive to see your progress.</small>
+                </div>
+                <span class="data-value">0</span>
+            </div>
+        `);
+    }
+
+    byId("dashboardAnalytics").innerHTML = html.join("");
+}
+
+/* SKILL GAP ANALYSIS */
+
+function renderSkillGaps(readiness, drives) {
+
+    const requiredSkills = new Set();
+
+    const commonSkills = [
+        "java",
+        "python",
+        "c",
+        "c++",
+        "javascript",
+        "html",
+        "css",
+        "sql",
+        "dbms",
+        "data structures",
+        "communication",
+        "aptitude",
+        "react",
+        "flask"
+    ];
+
+    drives.forEach(drive => {
+
+        const jobText = `
+            ${getDriveRole(drive)}
+            ${drive.job_description || ""}
+        `.toLowerCase();
+
+        commonSkills.forEach(skill => {
+            if (jobText.includes(skill)) {
+                requiredSkills.add(skill);
+            }
+        });
+    });
+
+    const currentSkills = readiness.skills.map(
+        skill => skill.toLowerCase()
+    );
+
+    const gaps = [...requiredSkills].filter(skill =>
+        !currentSkills.some(
+            current =>
+                current.includes(skill) ||
+                skill.includes(current)
+        )
+    );
+
+    const list = gaps.slice(0,6);
+
+    if (!list.length) {
+
+        byId("skillGapList").innerHTML = `
+            <div class="empty-state">
+                <span>🧠</span>
+                <strong>
+                    ${
+                        readiness.skills.length
+                        ? "No clear skill gaps found"
+                        : "Add your technical skills"
+                    }
+                </strong>
+                <p>
+                    ${
+                        readiness.skills.length
+                        ? "Your saved skills cover the common keywords found in current job descriptions. Keep practising and update your profile."
+                        : "Your profile does not contain technical skills yet, so a comparison cannot be made."
+                    }
+                </p>
+                <a class="action-link" href="/student/profile">
+                    Update my profile →
+                </a>
+            </div>
+        `;
+
+        return;
+    }
+
+    byId("skillGapList").innerHTML = list.map(skill => `
+        <div class="data-row">
+            <div>
+                <strong>${escapeHTML(skill.toUpperCase())}</strong>
+                <small>
+                    Appears in current placement role details but not in your listed skills.
+                </small>
+            </div>
+            <span class="pill warn">Improve</span>
+        </div>
+    `).join("");
+}
+
+/* PERSONALIZED RECOMMENDATIONS */
+
+function renderRecommendations(
+    readiness,
+    drives,
+    applications,
+    student
+) {
+
+    const items = [];
+
+    if (!readiness.skills.length) {
+        items.push([
+            "Add technical skills",
+            "Update your profile with the programming languages and tools you know.",
+            "/student/profile"
+        ]);
+    }
+
+    if (!readiness.projects.length) {
+        items.push([
+            "Add project details",
+            "Add your academic or personal projects to demonstrate practical work.",
+            "/student/profile"
+        ]);
+    }
+
+    if (!readiness.certificates.length) {
+        items.push([
+            "Add certifications",
+            "Record relevant courses and certifications you have completed.",
+            "/student/profile"
+        ]);
+    }
+
+    const eligible = drives.filter(
+        drive =>
+            isFutureOrOpen(drive) &&
+            isDriveEligible(student,drive)
+    );
+
+    const appliedIds = new Set(
+        applications.map(application =>
+            String(
+                firstValue(
+                    application.drive_id,
+                    application.placement_drive_id,
+                    ""
+                )
+            )
+        )
+    );
+
+    const notApplied = eligible.filter(
+        drive => !appliedIds.has(String(drive.id))
+    );
+
+    if (notApplied.length) {
+        items.push([
+            "Explore eligible drives",
+            `${notApplied.length} currently open drive(s) appear to match your saved academic details.`,
+            "/student/placements"
+        ]);
+    }
+
+    if (!items.length) {
+        items.push([
+            "Keep your profile updated",
+            "Review your profile regularly and check new placement drives and application updates.",
+            "/student/profile"
+        ]);
+    }
+
+    byId("recommendationList").innerHTML =
+        items.slice(0,4).map(item => `
+            <div class="data-row">
+                <div>
+                    <strong>${escapeHTML(item[0])}</strong>
+                    <small>${escapeHTML(item[1])}</small>
+                </div>
+                <a class="action-link" href="${item[2]}">
+                    Open →
+                </a>
+            </div>
+        `).join("");
+}
+
+/* UPCOMING PLACEMENT DRIVES */
+
+function renderUpcomingDrives(drives, student) {
+
+    const openDrives = drives.filter(isFutureOrOpen);
+
+    setText("overviewUpcoming",openDrives.length);
+
+    setText(
+        "overviewUpcomingNote",
+        "Published drives with open or unspecified deadlines"
+    );
+
+    if (!openDrives.length) {
+
+        byId("upcomingDrivesList").innerHTML = `
+            <div class="empty-state">
+                <span>🏢</span>
+                <strong>No open placement drives found</strong>
+                <p>
+                    New opportunities will appear here when published by the placement cell.
+                </p>
+            </div>
+        `;
+
+        return;
+    }
+
+    byId("upcomingDrivesList").innerHTML =
+        openDrives.slice(0,5).map(drive => {
+
+            const eligible = isDriveEligible(student,drive);
+
+            const deadline = firstValue(
+                drive.application_deadline,
+                drive.deadline,
+                "Not specified"
+            );
+
+            return `
+                <div class="data-row">
+                    <div>
+                        <strong>
+                            ${escapeHTML(getDriveName(drive))}
+                            — ${escapeHTML(getDriveRole(drive))}
+                        </strong>
+                        <small>
+                            ${escapeHTML(getDrivePackage(drive))}
+                            · Deadline: ${escapeHTML(deadline)}
+                        </small>
+                    </div>
+
+                    <span class="pill ${eligible ? "good" : "warn"}">
+                        ${eligible ? "Likely eligible" : "Check criteria"}
+                    </span>
+                </div>
+            `;
+        }).join("") +
+        `
+            <p style="margin-top:10px">
+                <a class="action-link" href="/student/placements">
+                    View all placement drives →
+                </a>
+            </p>
+        `;
+}
+
+/* LOAD ALL DASHBOARD DATA */
+
+async function loadDashboard() {
+
+    try {
+
+        // 1. Load logged-in student details
+
+        const meData = await fetchJSON("/api/me");
+
+        const student = unwrapObject(
+            meData,
+            ["student","data"]
+        );
+
+        if (!student || !firstValue(student.name,student.usn)) {
+            throw new Error(
+                "Student information was not returned by the server."
+            );
+        }
+
+        const name = firstValue(student.name,"Student");
+
+        setText("welcomeName",`Welcome, ${name}!`);
+        setText("studentName",name);
+
+        setText(
+            "studentUSN",
+            firstValue(student.usn,"USN not available")
+        );
+
+        setText(
+            "studentEmail",
+            firstValue(student.email,"Email not available")
+        );
+
+        setText(
+            "avatar",
+            String(name).charAt(0).toUpperCase()
+        );
+
+        // 2. Load profile, drives and applications together
+
+        const [
+            profileResult,
+            drivesResult,
+            applicationsResult
+        ] = await Promise.allSettled([
+
+            fetchJSON("/api/profile"),
+
+            fetchJSON("/api/placement-drives"),
+
+            fetchJSON("/api/my-applications")
+
+        ]);
+
+        const profile =
+            profileResult.status === "fulfilled"
+            ? unwrapObject(
+                profileResult.value,
+                ["profile","data","student"]
+              )
+            : {};
+
+        const drives =
+            drivesResult.status === "fulfilled"
+            ? unwrapArray(
+                drivesResult.value,
+                ["drives","placement_drives","data"]
+              )
+            : [];
+
+        const applications =
+            applicationsResult.status === "fulfilled"
+            ? unwrapArray(
+                applicationsResult.value,
+                ["applications","my_applications","data"]
+              )
+            : [];
+
+        if (profileResult.status === "rejected") {
+            console.warn(
+                "Profile details unavailable:",
+                profileResult.reason
+            );
+        }
+
+        if (drivesResult.status === "rejected") {
+            console.warn(
+                "Placement drives unavailable:",
+                drivesResult.reason
+            );
+        }
+
+        if (applicationsResult.status === "rejected") {
+            console.warn(
+                "Applications unavailable:",
+                applicationsResult.reason
+            );
+        }
+
+        // 3. Calculate readiness score
+
+        const readiness = calculateReadiness(
+            student,
+            profile
+        );
+
+        renderReadiness(readiness);
+
+        // 4. Eligible companies
+
+        const eligibleCount = drives.filter(
+            drive =>
+                isFutureOrOpen(drive) &&
+                isDriveEligible(student,drive)
+        ).length;
+
+        setText("overviewEligible",eligibleCount);
+
+        setText(
+            "overviewEligibleNote",
+            "Based on CGPA, department and semester where available"
+        );
+
+        // 5. Applications count
+
+        setText(
+            "overviewApplications",
+            applications.length
+        );
+
+        setText(
+            "overviewApplicationsNote",
+            "Applications submitted from your account"
+        );
+
+        // 6. Other dashboard sections
+
+        renderAnalytics(applications,drives);
+
+        renderSkillGaps(readiness,drives);
+
+        renderRecommendations(
+            readiness,
+            drives,
+            applications,
+            student
+        );
+
+        renderUpcomingDrives(drives,student);
+
+    } catch(error) {
+
+        console.error("Dashboard loading error:",error);
+
+        setText("welcomeName","Welcome!");
+        setText("studentName","Unable to load");
+        setText("studentUSN","Unable to load");
+        setText("studentEmail","Unable to load");
+
+        setText(
+            "readinessStatus",
+            "Dashboard data could not be loaded"
+        );
+
+        byId("upcomingDrivesList").innerHTML = `
+            <div class="data-error">
+                ${escapeHTML(
+                    error.message ||
+                    "Unable to load dashboard data. Check the browser console and Flask terminal."
+                )}
+            </div>
+        `;
+    }
+}
+
+/* LOGOUT */
+
+async function logoutStudent() {
+
+    try {
+        await fetch("/api/logout", {
+            method:"POST",
+            credentials:"same-origin"
+        });
+    } catch(error) {
+        console.error("Logout error:",error);
+    }
+
+    window.location.href = "/student/login";
+}
+
+/* MOBILE SIDEBAR */
+
+function openSidebar() {
+    byId("sidebar").classList.add("open");
+    byId("sidebarOverlay").classList.add("show");
+}
+
+function closeSidebar() {
+    byId("sidebar").classList.remove("open");
+    byId("sidebarOverlay").classList.remove("show");
+}
+
+/* START DASHBOARD */
+
+loadDashboard();
+
+</script>
+
+<script src="/frontend/notifications-dashboard.js"></script>
+
+</body>
+</html>

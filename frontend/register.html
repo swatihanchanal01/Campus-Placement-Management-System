@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | Campus Placement System</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+
+<body>
+
+    <main class="registration-container">
+        <h1>Student Registration</h1>
+        <p>Create your account to access placement opportunities.</p>
+
+        <form id="registrationForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required
+                   placeholder="Enter your full name">
+
+            <label for="usn">USN</label>
+             <input
+               type="text"
+               id="usn"
+               name="usn"
+               required
+               maxlength="10"
+               minlength="10"
+               placeholder="Example: 2BL24CS2156"
+               autocomplete="off"
+>
+            <small id="usnError" style="color:red;"></small>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required
+                   placeholder="Enter your email">
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" required
+                   placeholder="Enter 10-digit mobile number">
+
+            <label for="department">Department</label>
+            <select id="department" name="department_id" required>
+                <option value="">Loading departments...</option>
+            </select>
+
+            <label for="semester">Semester</label>
+            <select id="semester" name="semester_id" required>
+                <option value="">Loading semesters...</option>
+            </select>
+
+            <label for="cgpa">CGPA</label>
+            <input type="number" id="cgpa" name="cgpa"
+                   min="0" max="10" step="0.01" required
+                   placeholder="Enter your CGPA">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password"
+                   minlength="8" required
+                   placeholder="Minimum 8 characters">
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   name="confirmPassword" minlength="8" required
+                   placeholder="Re-enter your password">
+
+            <button type="submit">Create Account</button>
+
+            <p id="formMessage"></p>
+
+        </form>
+    </main>
+
+    <script src="register.js"></script>
+
+</body>
+</html>

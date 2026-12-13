@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications | Campus Placement Portal</title>
+
+    <link rel="stylesheet" href="/frontend/placement-drives.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <h2>My Applications</h2>
+        <p>Track your placement applications and their status.</p>
+    </div>
+
+    <a href="/student/dashboard" class="back-button">
+        Back to Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="welcome-card">
+        <h1>Application Tracker</h1>
+        <p>View the placement drives you have applied for.</p>
+    </section>
+
+    <section class="summary-grid">
+        <div class="summary-card">
+            <span>Total Applications</span>
+            <h2 id="applicationCount">0</h2>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <h2>Your Applications</h2>
+
+            <button class="refresh-button" id="refreshButton">
+                Refresh
+            </button>
+        </div>
+
+        <div id="applicationsContainer">
+            <div class="empty-state">
+                Loading applications...
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <a href="/student/placements" class="back-button">
+            Explore More Placement Drives
+        </a>
+    </section>
+
+</main>
+
+<script src="/frontend/applications.js"></script>
+
+</body>
+</html>

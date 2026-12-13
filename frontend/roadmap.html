@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Placement Roadmap</title>
+
+<link rel="stylesheet" href="/frontend/roadmap.css">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <a class="back-link" href="/student/dashboard">
+        ← Dashboard
+    </a>
+
+    <div class="brand">
+        Campus Placement Portal
+    </div>
+
+</header>
+
+
+<main class="page">
+
+    <section class="intro">
+
+        <p class="eyebrow">
+            YOUR PREPARATION PLAN
+        </p>
+
+        <h1>
+            My Placement Roadmap
+        </h1>
+
+        <p>
+            Understand your placement gaps and follow practical
+            steps to become placement-ready.
+        </p>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+
+    <section class="progress-card">
+
+        <div class="progress-heading">
+
+            <div>
+
+                <h2>
+                    Your Progress
+                </h2>
+
+                <p id="progressText">
+                    Loading your roadmap...
+                </p>
+
+            </div>
+
+            <strong id="progressPercent">
+                0%
+            </strong>
+
+        </div>
+
+        <div class="progress-track">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <div class="progress-count" id="progressCount"></div>
+
+    </section>
+
+
+    <!-- ELIGIBILITY -->
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    ELIGIBILITY CHECK
+                </p>
+
+                <h2>
+                    Why some drives may not be available
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div id="eligibilityList" class="eligibility-list">
+
+            <div class="loading">
+                Checking your placement eligibility...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ROADMAP TASKS -->
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    ACTION PLAN
+                </p>
+
+                <h2>
+                    Tasks to work on
+                </h2>
+
+            </div>
+
+            <button
+                class="secondary-button"
+                id="refreshButton"
+            >
+                Recheck Eligibility
+            </button>
+
+        </div>
+
+        <div id="taskList" class="task-list">
+
+            <div class="loading">
+                Preparing your tasks...
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <p
+        id="pageMessage"
+        class="message"
+        role="status"
+    ></p>
+
+</main>
+
+
+<script src="/frontend/roadmap.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview & Recruitment Management</title>
+
+    <link rel="stylesheet" href="/frontend/placement-interviews.css">
+
+    <style>
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .sidebar .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #6045d8;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .sidebar .brand h2 {
+            margin: 0;
+        }
+
+        .sidebar .brand p {
+            margin: 3px 0 0;
+            font-size: 12px;
+        }
+
+        .sidebar .menu-heading {
+            margin-bottom: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .sidebar .navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar .menu-item {
+            display: block;
+            padding: 12px 14px;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar .menu-item.active {
+            background: #e9e5ff;
+            color: #6045d8;
+            font-weight: 600;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e9e5ff;
+            color: #6045d8;
+            font-weight: bold;
+        }
+
+        .admin-profile small {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">P</div>
+
+            <div>
+                <h2>Placement Cell</h2>
+                <p>Management Portal</p>
+            </div>
+
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="/placement/dashboard" class="menu-item">▦ Dashboard</a>
+
+            <a href="/placement/students" class="menu-item">👨‍🎓 Student Management</a>
+
+            <a href="/placement/companies" class="menu-item">🏢 Company Management</a>
+
+            <a href="/placement/drives" class="menu-item">📢 Placement Drives</a>
+
+            <a href="/placement/applications" class="menu-item">📄 Applications</a>
+
+            <a href="/placement/interviews" class="menu-item active">🎯 Interview & Recruitment Rounds</a>
+
+            <a href="/placement/mock-tests" class="menu-item">📝 Mock Tests</a>
+
+            <a href="/placement/reports" class="menu-item">📊 Reports & Analytics</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">PC</div>
+
+                <div>
+                    <strong>Placement Admin</strong>
+                    <small>Administrator</small>
+                </div>
+
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header>
+
+            <div>
+                <h1>Interview & Recruitment Management</h1>
+                <p>Manage recruitment rounds and track student progress.</p>
+            </div>
+
+        </header>
+
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Total Rounds</span>
+                <h2 id="totalRounds">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Scheduled</span>
+                <h2 id="scheduledRounds">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Completed</span>
+                <h2 id="completedRounds">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Selected</span>
+                <h2 id="selectedRounds">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Rejected</span>
+                <h2 id="rejectedRounds">0</h2>
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Create Recruitment Round</h2>
+                    <p>Assign a recruitment round to an existing application.</p>
+                </div>
+
+            </div>
+
+
+            <form id="roundForm">
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Student Application</label>
+
+                        <select id="applicationId" required>
+                            <option value="">Select application</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Round Name</label>
+
+                        <input
+                            type="text"
+                            id="roundName"
+                            placeholder="Example: Technical Interview 1"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>Round Type</label>
+
+                        <select id="roundType" required>
+                            <option value="Aptitude">Aptitude</option>
+                            <option value="Technical">Technical</option>
+                            <option value="Coding">Coding</option>
+                            <option value="Group Discussion">Group Discussion</option>
+                            <option value="HR">HR</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Date and Time</label>
+                        <input type="datetime-local" id="scheduledAt">
+                    </div>
+
+                    <div>
+                        <label>Interview Mode</label>
+
+                        <select id="mode">
+                            <option value="Online">Online</option>
+                            <option value="Offline">Offline</option>
+                            <option value="Hybrid">Hybrid</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Interviewer</label>
+                        <input type="text" id="interviewer" placeholder="Interviewer name">
+                    </div>
+
+                </div>
+
+                <button type="submit" class="primary-btn">
+                    Create Round
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Recruitment Rounds</h2>
+                    <p>View and update student interview progress.</p>
+                </div>
+
+            </div>
+
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search student, company or round..."
+                >
+
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="Scheduled">Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Rescheduled">Rescheduled</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+
+                <button type="button" onclick="loadRounds()">
+                    Search
+                </button>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Company</th>
+                            <th>Round</th>
+                            <th>Schedule</th>
+                            <th>Mode</th>
+                            <th>Status</th>
+                            <th>Result</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="roundsTable">
+                        <tr>
+                            <td colspan="8">Loading rounds...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div class="modal" id="editModal">
+
+    <div class="modal-content">
+
+        <h2>Update Recruitment Round</h2>
+
+        <form id="editForm">
+
+            <input type="hidden" id="editRoundId">
+
+            <label>Round Status</label>
+
+            <select id="editStatus">
+                <option value="Scheduled">Scheduled</option>
+                <option value="Completed">Completed</option>
+                <option value="Rescheduled">Rescheduled</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <label>Round Result</label>
+
+            <select id="editResult">
+                <option value="Pending">Pending</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+                <option value="On Hold">On Hold</option>
+            </select>
+
+            <label>Schedule</label>
+            <input type="datetime-local" id="editSchedule">
+
+            <label>Interviewer</label>
+            <input type="text" id="editInterviewer">
+
+            <label>Feedback</label>
+            <textarea id="editFeedback" rows="4"></textarea>
+
+            <div class="modal-buttons">
+
+                <button type="submit" class="primary-btn">
+                    Save Changes
+                </button>
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    onclick="closeModal()"
+                >
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="/frontend/placement-interviews.js"></script>
+
+</body>
+</html>

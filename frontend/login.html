@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Login | Campus Placement System</title>
+
+    <link rel="stylesheet" href="/frontend/login.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-card">
+
+            <h1>Student Login</h1>
+
+            <p>Welcome back! Login to your student portal.</p>
+
+            <form id="loginForm">
+
+                <label for="loginId">
+                    USN or Email Address
+                </label>
+
+                <input
+                    type="text"
+                    id="loginId"
+                    name="loginId"
+                    placeholder="Enter your USN or email"
+                    required
+                    autocomplete="username"
+                >
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <button type="submit" id="loginButton">
+                    Login
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+
+        </div>
+
+    </div>
+
+    <script src="/frontend/login.js"></script>
+
+</body>
+</html>

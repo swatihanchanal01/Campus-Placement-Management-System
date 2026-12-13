@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Settings</title>
+    <link rel="stylesheet" href="/frontend/settings.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>Student Settings</h2>
+    <a href="/student/dashboard" class="back-btn">Back to Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1>Settings</h1>
+        <p>Manage your account preferences and privacy.</p>
+    </section>
+
+    <section class="settings-card">
+        <h2>Account Information</h2>
+
+        <div class="info-row">
+            <span>Name</span>
+            <strong id="studentName">Loading...</strong>
+        </div>
+
+        <div class="info-row">
+            <span>USN</span>
+            <strong id="studentUSN">Loading...</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Email</span>
+            <strong id="studentEmail">Loading...</strong>
+        </div>
+    </section>
+
+    <section class="settings-card">
+        <h2>Notification Preferences</h2>
+
+        <label class="setting-row">
+            <div>
+                <strong>Placement Drive Alerts</strong>
+                <p>Receive updates about new placement drives.</p>
+            </div>
+            <input type="checkbox" id="driveAlerts">
+        </label>
+
+        <label class="setting-row">
+            <div>
+                <strong>Application Updates</strong>
+                <p>Receive updates about your application status.</p>
+            </div>
+            <input type="checkbox" id="applicationAlerts">
+        </label>
+
+        <label class="setting-row">
+            <div>
+                <strong>Deadline Reminders</strong>
+                <p>Receive reminders about application deadlines.</p>
+            </div>
+            <input type="checkbox" id="deadlineAlerts">
+        </label>
+    </section>
+
+    <section class="settings-card">
+        <h2>Privacy Preferences</h2>
+
+        <label class="setting-row">
+            <div>
+                <strong>Profile Visibility Preference</strong>
+                <p>Allow your profile to be considered for placement opportunities.</p>
+            </div>
+            <input type="checkbox" id="profileVisibility">
+        </label>
+
+        <label class="setting-row">
+            <div>
+                <strong>Resume Sharing Preference</strong>
+                <p>Allow your resume to be considered for placement opportunities.</p>
+            </div>
+            <input type="checkbox" id="resumeSharing">
+        </label>
+    </section>
+
+    <section class="settings-card">
+        <h2>Account Actions</h2>
+        <p>Sign out of your student account.</p>
+        <button class="logout-btn" id="logoutButton">Logout</button>
+    </section>
+
+    <div id="settingsMessage"></div>
+
+    <button class="save-btn" id="saveSettings">Save Preferences</button>
+
+</main>
+
+<script src="/frontend/settings.js"></script>
+
+</body>
+</html>
